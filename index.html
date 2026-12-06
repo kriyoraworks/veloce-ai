@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veloce AI — Automate Your Busywork</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slateDark: '#0F172A',
+            slateCard: '#1E293B',
+            indigoGlow: '#4F46E5',
+            indigoSoft: '#EEF2FF'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- Top Dark SaaS Wrapper (Nav + Hero + 3 Steps) -->
+  <div class="bg-slateDark text-white">
+    <!-- Navbar -->
+    <header class="border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2.5 font-bold text-lg tracking-tight">
+          <span class="w-8 h-8 rounded-lg bg-indigoGlow flex items-center justify-center text-white text-sm font-extrabold">V</span>
+          <span>Veloce AI</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+          <a href="#features" class="hover:text-white transition">Features</a>
+          <a href="#how-it-works" class="hover:text-white transition">How it works</a>
+          <a href="#pricing" class="hover:text-white transition">Pricing</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-4 text-sm">
+          <button onclick="openModal('Log in to Veloce AI')" class="text-slate-300 hover:text-white transition">Log in</button>
+          <button onclick="openModal('Start Free with Veloce AI')" class="bg-indigoGlow hover:bg-indigo-500 text-white px-4 py-2 rounded-lg font-medium transition">
+            Get Started Free
+          </button>
+        </div>
+
+        <button id="menuBtn" class="md:hidden text-slate-300 hover:text-white text-xl" aria-label="Toggle Menu">☰</button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 space-y-3 border-t border-slate-800 pt-3 text-sm">
+        <a href="#features" class="block text-slate-300 hover:text-white">Features</a>
+        <a href="#how-it-works" class="block text-slate-300 hover:text-white">How it works</a>
+        <a href="#pricing" class="block text-slate-300 hover:text-white">Pricing</a>
+        <button onclick="openModal('Start Free with Veloce AI')" class="w-full bg-indigoGlow hover:bg-indigo-500 text-white py-2 rounded-lg font-medium">
+          Get Started Free
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-6 space-y-6">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-400/20">
+          AI Productivity & Task Flow
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-bold leading-tight tracking-tight">
+          Automate your busywork. Ship 2x faster with <span class="text-indigo-400">Veloce AI.</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          Turn messy notes, meetings, and scattered tasks into prioritized action plans automatically—so your team stays focused on high-impact work.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button onclick="openModal('Start Your Free Workspace')" class="bg-indigoGlow hover:bg-indigo-500 text-white px-5 py-3 rounded-lg text-sm font-semibold transition shadow-lg shadow-indigo-950/60">
+            Get Started Free
+          </button>
+          <a href="#features" class="border border-slate-700 hover:border-slate-500 text-slate-200 px-5 py-3 rounded-lg text-sm font-semibold transition">
+            Explore Features
+          </a>
+        </div>
+      </div>
+
+      <!-- Dashboard Preview Mockup -->
+      <div class="md:col-span-6">
+        <div class="bg-white text-slate-900 rounded-2xl p-5 shadow-2xl border border-slate-200/80">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+            <div>
+              <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wide">Today's Focus</p>
+              <h2 class="text-base font-bold text-slate-900">Product Launch Sprint</h2>
+            </div>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700">AI Synced</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 my-4 text-center">
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-xl font-bold text-slate-900">12</p>
+              <p class="text-[11px] text-slate-500">Auto-Sorted</p>
+            </div>
+            <div class="bg-indigoSoft rounded-xl p-3 border border-indigo-100">
+              <p class="text-xl font-bold text-indigo-700">03</p>
+              <p class="text-[11px] text-indigo-700">High Priority</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-xl font-bold text-slate-900">04</p>
+              <p class="text-[11px] text-slate-500">Completed</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 text-sm">
+            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <span class="font-medium text-slate-800">Summarize client kickoff call</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 font-medium">AI Ready</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <span class="font-medium text-slate-800">Assign sprint tickets by workload</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-medium">Urgent</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Trusted By Strip -->
+  <section class="border-b border-slate-200 bg-slate-50 py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Trusted by modern product teams</p>
+      <div class="flex flex-wrap items-center justify-center gap-8 text-sm font-bold text-slate-600">
+        <span>Northpeak</span>
+        <span>LoopLine</span>
+        <span>Forma</span>
+        <span>Daybreak</span>
+        <span>Workhouse</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Column Features Section -->
+  <section id="features" class="max-w-6xl mx-auto px-6 py-20">
+    <div class="max-w-2xl mb-12">
+      <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-2">Core Capabilities</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Give busywork to AI.</h2>
+      <p class="text-slate-600 mt-3">Keep momentum without manual status updates, scattered docs, or endless sorting.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 transition">
+        <div class="w-10 h-10 rounded-lg bg-indigoSoft text-indigo-600 flex items-center justify-center font-bold mb-4">01</div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Smart Task Prioritization</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Automatically ranks tasks based on deadlines, blockers, and team capacity so urgent work never slips.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 transition">
+        <div class="w-10 h-10 rounded-lg bg-indigoSoft text-indigo-600 flex items-center justify-center font-bold mb-4">02</div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">AI Meeting Summaries</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Converts call notes and discussions into clean action items with clear owners and due dates in seconds.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 transition">
+        <div class="w-10 h-10 rounded-lg bg-indigoSoft text-indigo-600 flex items-center justify-center font-bold mb-4">03</div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Automated Workflows</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Trigger follow-ups, status updates, and handoffs automatically whenever a task moves forward.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works (3 Steps) -->
+  <section id="how-it-works" class="bg-slateDark text-white py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-2xl mb-12">
+        <p class="text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-2">Simple Setup</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">From input to action in three steps.</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slateCard border border-slate-700/70">
+          <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2">Step 01</p>
+          <h3 class="text-lg font-bold mb-2">Bring your work in</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Drop in rough notes, meeting recaps, or project goals in one workspace.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slateCard border border-slate-700/70">
+          <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2">Step 02</p>
+          <h3 class="text-lg font-bold mb-2">Review your priorities</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Veloce AI organizes tasks by impact and suggests a focused daily plan.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slateCard border border-slate-700/70">
+          <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2">Step 03</p>
+          <h3 class="text-lg font-bold mb-2">Automate the repeat work</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Let automated rules handle routine updates while you ship faster.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="max-w-5xl mx-auto px-6 py-20">
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-2">Pricing</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Start free. Upgrade when you need more.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Free Plan -->
+      <div class="p-8 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Free</h3>
+          <p class="text-sm text-slate-500 mt-1">For individuals getting started with AI task flow.</p>
+          <p class="text-4xl font-extrabold text-slate-900 mt-6">$0 <span class="text-sm font-normal text-slate-500">/ month</span></p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-600">
+            <li>• Up to 3 active projects</li>
+            <li>• Smart daily task sorting</li>
+            <li>• Basic meeting action notes</li>
+          </ul>
+        </div>
+        <button onclick="openModal('Free Plan Selected')" class="mt-8 w-full py-2.5 px-4 rounded-lg border border-slate-300 hover:border-slate-900 font-semibold text-sm transition">
+          Start Free
+        </button>
+      </div>
+
+      <!-- Pro Plan -->
+      <div class="p-8 rounded-2xl border-2 border-indigoGlow bg-indigoSoft/40 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-900">Pro</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigoGlow text-white">Popular</span>
+          </div>
+          <p class="text-sm text-slate-600 mt-1">For fast-moving builders and growing teams.</p>
+          <p class="text-4xl font-extrabold text-slate-900 mt-6">$19 <span class="text-sm font-normal text-slate-600">/ month</span></p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-700">
+            <li>• Unlimited projects & AI summaries</li>
+            <li>• Automated workflow rules</li>
+            <li>• Priority team views & exports</li>
+          </ul>
+        </div>
+        <button onclick="openModal('Pro Plan ($19/mo) Selected')" class="mt-8 w-full py-2.5 px-4 rounded-lg bg-indigoGlow hover:bg-indigo-500 text-white font-semibold text-sm transition">
+          Upgrade to Pro
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA & Footer -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-6 py-14 flex flex-col md:flex-row items-center justify-between gap-6 border-b border-slate-800/80">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Ready to ship without the busywork?</h2>
+        <p class="text-sm text-slate-400 mt-1">Launch your Veloce AI workspace in under two minutes.</p>
+      </div>
+      <button onclick="openModal('Create Your Veloce AI Account')" class="bg-indigoGlow hover:bg-indigo-500 text-white px-6 py-3 rounded-lg text-sm font-semibold transition">
+        Get Started Free
+      </button>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between text-xs gap-4">
+      <p>© 2026 Veloce AI. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#features" class="hover:text-white">Features</a>
+        <a href="#how-it-works" class="hover:text-white">How it works</a>
+        <a href="#pricing" class="hover:text-white">Pricing</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Simple Interactive Modal -->
+  <div id="ctaModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white text-slate-900 max-w-md w-full rounded-2xl p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="text-lg font-bold">Get Started</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+      </div>
+      <p class="text-sm text-slate-600">Enter your email to preview early access for Veloce AI.</p>
+      <form id="demoForm" class="space-y-3">
+        <input type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-indigoGlow" />
+        <button type="submit" class="w-full bg-indigoGlow hover:bg-indigo-500 text-white py-2.5 rounded-lg text-sm font-semibold transition">
+          Continue
+        </button>
+      </form>
+      <p id="formMsg" class="text-xs font-medium text-emerald-700 hidden">Request noted! Your Veloce AI preview is ready.</p>
+    </div>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const modal = document.getElementById('ctaModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const demoForm = document.getElementById('demoForm');
+    const formMsg = document.getElementById('formMsg');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    function openModal(title) {
+      modalTitle.textContent = title;
+      formMsg.classList.add('hidden');
+      demoForm.reset();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    demoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formMsg.classList.remove('hidden');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>
